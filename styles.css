@@ -1,0 +1,633 @@
+/* ----------------------------------------------------------------------
+   Reset / box-model básico e variáveis de tema (escuro, estilo Claude)
+   ---------------------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --fundo: #1f1e1d;
+    --painel: #262625;
+    --painel-claro: #30302e;
+    --borda: #3a3a38;
+    --texto: #e8e6e3;
+    --texto-suave: #a8a6a1;
+    --texto-fraco: #75736e;
+    --acento: #d97757;
+    --acento-escuro: #c2603f;
+    --obsoleta: #8a8a86;
+    --sombra: 0 12px 40px rgba(0, 0, 0, 0.5);
+    --timing: 0.4s;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background-color: var(--fundo);
+    color: var(--texto);
+    line-height: 1.5;
+    min-height: 100vh;
+}
+
+/* ----------------------------------------------------------------------
+   Cabeçalho
+   ---------------------------------------------------------------------- */
+.cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 28px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.cabecalho-titulo h1 {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.cabecalho-titulo p {
+    color: var(--texto-suave);
+    font-size: 14px;
+    margin-top: 2px;
+}
+
+.cabecalho-acoes {
+    display: flex;
+    gap: 10px;
+}
+
+/* ----------------------------------------------------------------------
+   Botões
+   ---------------------------------------------------------------------- */
+.botao {
+    font-size: 14px;
+    font-weight: 500;
+    padding: 9px 16px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.botao-primario {
+    background-color: var(--acento);
+    color: #1a1a1a;
+}
+
+.botao-primario:hover {
+    background-color: var(--acento-escuro);
+}
+
+.botao-secundario {
+    background-color: transparent;
+    color: var(--texto);
+    border-color: var(--borda);
+}
+
+.botao-secundario:hover {
+    background-color: var(--painel-claro);
+}
+
+.botao-perigo {
+    background-color: transparent;
+    color: #e0816b;
+    border-color: rgba(224, 129, 107, 0.4);
+    margin-right: auto;
+}
+
+.botao-perigo:hover {
+    background-color: rgba(224, 129, 107, 0.12);
+    border-color: #e0816b;
+}
+
+.botao-fechar {
+    background: none;
+    border: none;
+    color: var(--texto-suave);
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.15s;
+}
+
+.botao-fechar:hover {
+    color: var(--texto);
+}
+
+/* ----------------------------------------------------------------------
+   Filtros (busca + categoria)
+   ---------------------------------------------------------------------- */
+.filtros {
+    display: flex;
+    gap: 12px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px 20px;
+}
+
+.campo-busca,
+.campo-select,
+.formulario input,
+.formulario textarea,
+.nova-categoria input {
+    background-color: var(--painel);
+    border: 1px solid var(--borda);
+    color: var(--texto);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.campo-busca {
+    flex: 1;
+}
+
+.campo-busca:focus,
+.campo-select:focus,
+.formulario input:focus,
+.formulario textarea:focus,
+.nova-categoria input:focus {
+    outline: none;
+    border-color: var(--acento);
+}
+
+.campo-select {
+    cursor: pointer;
+    min-width: 200px;
+}
+
+/* ----------------------------------------------------------------------
+   Lista de skills (grade de cartões)
+   ---------------------------------------------------------------------- */
+.lista-skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px 60px;
+}
+
+.cartao {
+    background-color: var(--painel);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 18px;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.15s, background-color 0.15s;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cartao:hover {
+    border-color: var(--acento);
+    background-color: var(--painel-claro);
+    transform: translateY(-2px);
+}
+
+/* o atributo hidden precisa vencer o display:flex acima (filtro via JS) */
+.cartao[hidden] {
+    display: none;
+}
+
+.cartao-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.cartao h3 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.cartao p {
+    color: var(--texto-suave);
+    font-size: 13px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.cartao-rodape {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 4px;
+    flex-wrap: wrap;
+}
+
+/* Etiqueta de categoria e demais selos */
+.selo {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background-color: var(--painel-claro);
+    color: var(--texto-suave);
+    border: 1px solid var(--borda);
+}
+
+.selo-categoria {
+    background-color: rgba(217, 119, 87, 0.12);
+    color: var(--acento);
+    border-color: rgba(217, 119, 87, 0.3);
+}
+
+.selo-versao {
+    color: var(--texto-fraco);
+}
+
+.selo-obsoleta {
+    color: var(--obsoleta);
+}
+
+.mensagem-vazia {
+    text-align: center;
+    color: var(--texto-suave);
+    padding: 60px 20px;
+}
+
+/* ----------------------------------------------------------------------
+   Modais
+   ---------------------------------------------------------------------- */
+.modal {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px 20px;
+    overflow-y: auto;
+    z-index: 100;
+}
+
+/* o atributo hidden precisa vencer o display:flex acima */
+.modal[hidden] {
+    display: none;
+}
+
+.modal-conteudo {
+    background-color: var(--painel);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    box-shadow: var(--sombra);
+    width: 100%;
+    max-width: 560px;
+    padding: 24px;
+}
+
+.modal-largo {
+    max-width: 860px;
+}
+
+.modal-pequeno {
+    max-width: 420px;
+}
+
+/* ----------------------------------------------------------------------
+   Lista de categorias (modal de gerenciamento)
+   ---------------------------------------------------------------------- */
+.lista-categorias {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.item-categoria {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--painel-claro);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+.item-categoria-nome {
+    flex: 1;
+    font-size: 14px;
+}
+
+.botao-remover {
+    background: none;
+    border: none;
+    color: var(--texto-suave);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+    transition: color 0.15s;
+}
+
+.botao-remover:hover {
+    color: #e0816b;
+}
+
+.botao-remover:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.categoria-vazia {
+    list-style: none;
+    text-align: center;
+    color: var(--texto-suave);
+    font-size: 14px;
+    padding: 16px;
+}
+
+.modal-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.modal-cabecalho h2 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.modal-rodape {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* ----------------------------------------------------------------------
+   Formulários
+   ---------------------------------------------------------------------- */
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.formulario label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--texto-suave);
+}
+
+.formulario textarea {
+    resize: vertical;
+    line-height: 1.5;
+}
+
+#novaSkillConteudo,
+#melhorarConteudo {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 13px;
+}
+
+.nova-categoria {
+    display: flex;
+    gap: 8px;
+    margin-top: -4px;
+}
+
+.nova-categoria input {
+    flex: 1;
+}
+
+.aviso {
+    background-color: var(--painel-claro);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: var(--texto-suave);
+    margin-bottom: 16px;
+}
+
+/* ----------------------------------------------------------------------
+   Detalhe da skill
+   ---------------------------------------------------------------------- */
+.detalhe-meta {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+
+.detalhe-descricao {
+    color: var(--texto-suave);
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.detalhe-corpo {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 24px;
+}
+
+.detalhe-versoes h3 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--texto-fraco);
+    margin-bottom: 10px;
+}
+
+.detalhe-versoes ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.item-versao {
+    background-color: var(--painel-claro);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    transition: border-color 0.15s;
+}
+
+.item-versao:hover {
+    border-color: var(--acento);
+}
+
+.item-versao.ativa {
+    border-color: var(--acento);
+}
+
+/* ----------------------------------------------------------------------
+   Renderização de Markdown no detalhe
+   ---------------------------------------------------------------------- */
+.markdown {
+    background-color: var(--painel-claro);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 20px;
+    font-size: 14px;
+    overflow-x: auto;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.markdown h1,
+.markdown h2,
+.markdown h3 {
+    margin: 18px 0 8px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.markdown h1 {
+    font-size: 20px;
+}
+
+.markdown h2 {
+    font-size: 17px;
+}
+
+.markdown h3 {
+    font-size: 15px;
+}
+
+.markdown h1:first-child,
+.markdown h2:first-child,
+.markdown h3:first-child {
+    margin-top: 0;
+}
+
+.markdown p {
+    margin: 10px 0;
+}
+
+.markdown ul,
+.markdown ol {
+    margin: 10px 0;
+    padding-left: 22px;
+}
+
+.markdown li {
+    margin: 4px 0;
+}
+
+.markdown code {
+    background-color: var(--fundo);
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 13px;
+}
+
+.markdown pre {
+    background-color: var(--fundo);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    padding: 14px;
+    overflow-x: auto;
+    margin: 12px 0;
+}
+
+.markdown pre code {
+    background: none;
+    padding: 0;
+}
+
+.markdown a {
+    color: var(--acento);
+}
+
+/* ----------------------------------------------------------------------
+   Toast (avisos temporários)
+   ---------------------------------------------------------------------- */
+#aviso {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+.toast {
+    display: block;
+    text-align: center;
+    background-color: var(--painel-claro);
+    border: 1px solid var(--borda);
+    color: var(--texto);
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    box-shadow: var(--sombra);
+    z-index: 200;
+    animation: fadeIn var(--timing) ease-in-out forwards;
+}
+
+.toast.erro {
+    border-color: var(--acento-escuro);
+}
+
+/* ----------------------------------------------------------------------
+   Responsividade
+   ---------------------------------------------------------------------- */
+@media (max-width: 720px) {
+
+    .cabecalho,
+    .filtros,
+    .lista-skills {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .filtros {
+        flex-direction: column;
+    }
+
+    .detalhe-corpo {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ----------------------------------------------------------------------
+   Animações
+   ---------------------------------------------------------------------- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+.fadeOut{
+    animation: fadeOut var(--timing) ease-in-out forwards; 
+}

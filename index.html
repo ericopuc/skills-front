@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <title>Skills</title>
+</head>
+
+<body>
+    <!-- Cabeçalho com título e ação principal -->
+    <header class="cabecalho">
+        <div class="cabecalho-titulo">
+            <h1>Minhas Skills</h1>
+            <p>Biblioteca de skills versionadas</p>
+        </div>
+        <div class="cabecalho-acoes">
+            <button class="botao botao-secundario" onclick="abrirModalCategorias()">Categorias</button>
+            <button class="botao botao-primario" onclick="abrirModalNovaSkill()">+ Nova skill</button>
+        </div>
+    </header>
+
+    <!-- Barra de filtros: busca textual e filtro por categoria -->
+    <section class="filtros">
+        <input type="search" id="campoBusca" class="campo-busca"
+            placeholder="Buscar por título ou descrição...">
+        <select id="filtroCategoria" class="campo-select" aria-label="Filtrar por categoria">
+            <option value="">Todas as categorias</option>
+        </select>
+    </section>
+
+    <!-- Listagem das skills em grade de cartões -->
+    <main>
+        <section id="listaSkills" class="lista-skills"></section>
+        <p id="mensagemVazia" class="mensagem-vazia" hidden>Nenhuma skill encontrada.</p>
+    </main>
+
+    <!-- ----------------------------------------------------------------- -->
+    <!-- Modal: gerenciar categorias                                       -->
+    <!-- ----------------------------------------------------------------- -->
+    <div id="modalCategorias" class="modal" hidden>
+        <div class="modal-conteudo modal-pequeno">
+            <div class="modal-cabecalho">
+                <h2>Categorias</h2>
+                <button class="botao-fechar" onclick="fecharModal('modalCategorias')"
+                    aria-label="Fechar">&times;</button>
+            </div>
+
+            <div class="nova-categoria">
+                <input type="text" id="novaCategoriaModalNome" placeholder="Nova categoria...">
+                <button type="button" class="botao botao-secundario"
+                    onclick="adicionarCategoriaPeloModal()">Adicionar</button>
+            </div>
+
+            <ul id="listaCategorias" class="lista-categorias"></ul>
+        </div>
+    </div>
+
+    <!-- ----------------------------------------------------------------- -->
+    <!-- Modal: nova skill                                                 -->
+    <!-- ----------------------------------------------------------------- -->
+    <div id="modalNovaSkill" class="modal" hidden>
+        <div class="modal-conteudo">
+            <div class="modal-cabecalho">
+                <h2>Nova skill</h2>
+                <button class="botao-fechar" onclick="fecharModal('modalNovaSkill')"
+                    aria-label="Fechar">&times;</button>
+            </div>
+
+            <form id="formNovaSkill" class="formulario" onsubmit="return false;">
+                <label>
+                    Título
+                    <input type="text" id="novaSkillNome" placeholder="Ex.: Humanizer">
+                </label>
+
+                <label>
+                    Descrição
+                    <textarea id="novaSkillDescricao" rows="2"
+                        placeholder="Descrição curta usada para acionamento e busca."></textarea>
+                </label>
+
+                <label>
+                    Categoria
+                    <div class="campo-com-acao">
+                        <select id="novaSkillCategoria" class="campo-select"></select>
+                    </div>
+                </label>
+
+                <!-- Cadastro inline de uma nova categoria -->
+                <div class="nova-categoria">
+                    <input type="text" id="novaCategoriaNome" placeholder="Cadastrar nova categoria...">
+                    <button type="button" class="botao botao-secundario"
+                        onclick="adicionarCategoria()">Adicionar categoria</button>
+                </div>
+
+                <label>
+                    Conteúdo (Markdown)
+                    <textarea id="novaSkillConteudo" rows="10"
+                        placeholder="# Título&#10;&#10;Instruções da skill em Markdown..."></textarea>
+                </label>
+
+                <div class="modal-rodape">
+                    <button type="button" class="botao botao-secundario"
+                        onclick="fecharModal('modalNovaSkill')">Cancelar</button>
+                    <button type="button" class="botao botao-primario"
+                        onclick="salvarNovaSkill()">Salvar skill</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ----------------------------------------------------------------- -->
+    <!-- Modal: detalhe da skill                                           -->
+    <!-- ----------------------------------------------------------------- -->
+    <div id="modalDetalhe" class="modal" hidden>
+        <div class="modal-conteudo modal-largo">
+            <div class="modal-cabecalho">
+                <div>
+                    <h2 id="detalheNome"></h2>
+                    <div id="detalheMeta" class="detalhe-meta"></div>
+                </div>
+                <button class="botao-fechar" onclick="fecharModal('modalDetalhe')"
+                    aria-label="Fechar">&times;</button>
+            </div>
+
+            <p id="detalheDescricao" class="detalhe-descricao"></p>
+
+            <div class="detalhe-corpo">
+                <article id="detalheConteudo" class="markdown"></article>
+
+                <aside class="detalhe-versoes">
+                    <h3>Versões</h3>
+                    <ul id="listaVersoes"></ul>
+                </aside>
+            </div>
+
+            <div class="modal-rodape">
+                <button type="button" class="botao botao-perigo"
+                    onclick="excluirSkill()">Excluir</button>
+                <button type="button" class="botao botao-secundario"
+                    onclick="baixarMarkdown()">Baixar Markdown</button>
+                <button type="button" class="botao botao-primario"
+                    onclick="abrirModalMelhorar()">Editar / melhorar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ----------------------------------------------------------------- -->
+    <!-- Modal: editar / melhorar skill (nova versão)                      -->
+    <!-- ----------------------------------------------------------------- -->
+    <div id="modalMelhorar" class="modal" hidden>
+        <div class="modal-conteudo">
+            <div class="modal-cabecalho">
+                <h2>Editar / melhorar skill</h2>
+                <button class="botao-fechar" onclick="fecharModal('modalMelhorar')"
+                    aria-label="Fechar">&times;</button>
+            </div>
+
+            <p class="aviso">Salvar cria uma <strong>nova versão</strong> e marca a atual como obsoleta.</p>
+
+            <form id="formMelhorar" class="formulario" onsubmit="return false;">
+                <label>
+                    Título
+                    <input type="text" id="melhorarNome">
+                </label>
+
+                <label>
+                    Descrição
+                    <textarea id="melhorarDescricao" rows="2"></textarea>
+                </label>
+
+                <label>
+                    Conteúdo (Markdown)
+                    <textarea id="melhorarConteudo" rows="10"></textarea>
+                </label>
+
+                <div class="modal-rodape">
+                    <button type="button" class="botao botao-secundario"
+                        onclick="fecharModal('modalMelhorar')">Cancelar</button>
+                    <button type="button" class="botao botao-primario"
+                        onclick="salvarMelhoria()">Salvar nova versão</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Área de avisos temporários (toasts) -->
+    <div id="aviso"></div>
+
+    <script src="scripts.js"></script>
+</body>
+
+</html>
